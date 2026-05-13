@@ -1,0 +1,426 @@
+--// RAYFIELD X HUB
+--// VOIDWARE / FOXNAME INSPIRED
+--// DELTA ANDROID READY
+
+local Players = game:GetService("Players")
+local UIS = game:GetService("UserInputService")
+local Lighting = game:GetService("Lighting")
+local TeleportService = game:GetService("TeleportService")
+local RunService = game:GetService("RunService")
+
+local LP = Players.LocalPlayer
+
+pcall(function()
+    game.CoreGui.RayfieldXHub:Destroy()
+end)
+
+local GuiWidth = 500
+local GuiHeight = 620
+
+local gui = Instance.new("ScreenGui")
+gui.Name = "RayfieldXHub"
+gui.Parent = game.CoreGui
+gui.ResetOnSpawn = false
+
+-- MAIN WINDOW
+local main = Instance.new("Frame")
+main.Parent = gui
+main.Size = UDim2.new(0,GuiWidth,0,GuiHeight)
+main.Position = UDim2.new(0.5,-GuiWidth/2,0.5,-GuiHeight/2)
+main.BackgroundColor3 = Color3.fromRGB(20,20,28)
+main.BorderSizePixel = 0
+main.Active = true
+main.Draggable = true
+
+Instance.new("UICorner", main).CornerRadius = UDim.new(0,26)
+
+local outline = Instance.new("UIStroke")
+outline.Parent = main
+outline.Color = Color3.fromRGB(110,130,255)
+outline.Thickness = 1.8
+outline.Transparency = 0.2
+
+local gradient = Instance.new("UIGradient")
+gradient.Parent = main
+gradient.Color = ColorSequence.new{
+    ColorSequenceKeypoint.new(0, Color3.fromRGB(32,32,44)),
+    ColorSequenceKeypoint.new(0.5, Color3.fromRGB(24,24,34)),
+    ColorSequenceKeypoint.new(1, Color3.fromRGB(18,18,28))
+}
+gradient.Rotation = 90
+
+-- TOP BAR
+local top = Instance.new("Frame")
+top.Parent = main
+top.Size = UDim2.new(1,0,0,75)
+top.BackgroundTransparency = 1
+
+local line = Instance.new("Frame")
+line.Parent = top
+line.Size = UDim2.new(1,0,0,4)
+line.BorderSizePixel = 0
+
+local linegrad = Instance.new("UIGradient")
+linegrad.Parent = line
+linegrad.Color = ColorSequence.new{
+    ColorSequenceKeypoint.new(0, Color3.fromRGB(120,120,255)),
+    ColorSequenceKeypoint.new(0.5, Color3.fromRGB(170,110,255)),
+    ColorSequenceKeypoint.new(1, Color3.fromRGB(90,180,255))
+}
+
+local title = Instance.new("TextLabel")
+title.Parent = top
+title.Position = UDim2.new(0,20,0,12)
+title.Size = UDim2.new(1,-40,0,35)
+title.BackgroundTransparency = 1
+title.Text = "Rayfield X Hub"
+title.Font = Enum.Font.GothamBlack
+title.TextColor3 = Color3.fromRGB(255,255,255)
+title.TextXAlignment = Enum.TextXAlignment.Left
+title.TextScaled = true
+
+local subtitle = Instance.new("TextLabel")
+subtitle.Parent = top
+subtitle.Position = UDim2.new(0,22,0,42)
+subtitle.Size = UDim2.new(1,-40,0,18)
+subtitle.BackgroundTransparency = 1
+subtitle.Text = "Voidware • Foxname • Premium Executor UI"
+subtitle.Font = Enum.Font.GothamMedium
+subtitle.TextColor3 = Color3.fromRGB(160,170,255)
+subtitle.TextXAlignment = Enum.TextXAlignment.Left
+subtitle.TextScaled = true
+
+-- SCROLLING AREA
+local scroll = Instance.new("ScrollingFrame")
+scroll.Parent = main
+scroll.Position = UDim2.new(0,16,0,90)
+scroll.Size = UDim2.new(1,-32,1,-105)
+scroll.BackgroundTransparency = 1
+scroll.BorderSizePixel = 0
+scroll.ScrollBarThickness = 2
+scroll.CanvasSize = UDim2.new(0,0,0,1200)
+scroll.AutomaticCanvasSize = Enum.AutomaticSize.Y
+
+local layout = Instance.new("UIListLayout")
+layout.Parent = scroll
+layout.Padding = UDim.new(0,10)
+
+-- HELPERS
+local function Hum()
+    return LP.Character and LP.Character:FindFirstChildOfClass("Humanoid")
+end
+
+local function Root()
+    return LP.Character and LP.Character:FindFirstChild("HumanoidRootPart")
+end
+
+-- PREMIUM BUTTON
+local function Button(text, callback)
+    local frame = Instance.new("Frame")
+    frame.Parent = scroll
+    frame.Size = UDim2.new(1,0,0,58)
+    frame.BackgroundColor3 = Color3.fromRGB(30,30,42)
+    frame.BorderSizePixel = 0
+
+    Instance.new("UICorner", frame).CornerRadius = UDim.new(0,18)
+
+    local framestroke = Instance.new("UIStroke")
+    framestroke.Parent = frame
+    framestroke.Color = Color3.fromRGB(90,110,255)
+    framestroke.Transparency = 0.5
+
+    local glow = Instance.new("Frame")
+    glow.Parent = frame
+    glow.Size = UDim2.new(1,0,1,0)
+    glow.BackgroundColor3 = Color3.fromRGB(120,130,255)
+    glow.BackgroundTransparency = 0.93
+    glow.BorderSizePixel = 0
+
+    Instance.new("UICorner", glow).CornerRadius = UDim.new(0,18)
+
+    local btn = Instance.new("TextButton")
+    btn.Parent = frame
+    btn.Size = UDim2.new(1,0,1,0)
+    btn.BackgroundTransparency = 1
+    btn.Text = text
+    btn.Font = Enum.Font.GothamBold
+    btn.TextColor3 = Color3.fromRGB(240,240,255)
+    btn.TextScaled = true
+
+    btn.MouseButton1Down:Connect(function()
+        frame.Size = UDim2.new(0.985,0,0,54)
+    end)
+
+    btn.MouseButton1Up:Connect(function()
+        frame.Size = UDim2.new(1,0,0,58)
+    end)
+
+    btn.MouseButton1Click:Connect(callback)
+end
+
+Button("Speed 50", function()
+    if Hum() then Hum().WalkSpeed = 50 end
+end)
+
+Button("Speed 100", function()
+    if Hum() then Hum().WalkSpeed = 100 end
+end)
+
+Button("Jump 120", function()
+    if Hum() then Hum().JumpPower = 120 end
+end)
+
+-- INFINITE JUMP
+local InfiniteJump = false
+
+Button("Infinite Jump", function()
+    InfiniteJump = not InfiniteJump
+end)
+
+UIS.JumpRequest:Connect(function()
+    if InfiniteJump and Hum() then
+        Hum():ChangeState(Enum.HumanoidStateType.Jumping)
+    end
+end)
+
+Button("Fly", function()
+    local root = Root()
+    if root then
+        local bv = Instance.new("BodyVelocity")
+        bv.MaxForce = Vector3.new(9e9,9e9,9e9)
+        bv.Velocity = workspace.CurrentCamera.CFrame.LookVector * 80
+        bv.Parent = root
+        task.wait(1.5)
+        bv:Destroy()
+    end
+end)
+
+Button("Noclip", function()
+    RunService.Stepped:Connect(function()
+        if LP.Character then
+            for _,v in pairs(LP.Character:GetDescendants()) do
+                if v:IsA("BasePart") then
+                    v.CanCollide = false
+                end
+            end
+        end
+    end)
+end)
+
+Button("FullBright", function()
+    Lighting.Brightness = 5
+    Lighting.ClockTime = 12
+    Lighting.GlobalShadows = false
+end)
+
+Button("FOV 120", function()
+    workspace.CurrentCamera.FieldOfView = 120
+end)
+
+Button("Low Gravity", function()
+    workspace.Gravity = 50
+end)
+
+Button("Reset Gravity", function()
+    workspace.Gravity = 196.2
+end)
+
+Button("Spin Character", function()
+    local root = Root()
+    if root then
+        task.spawn(function()
+            for i = 1,120 do
+                task.wait()
+                root.CFrame = root.CFrame * CFrame.Angles(0, math.rad(25), 0)
+            end
+        end)
+    end
+end)
+
+Button("Fake Kick Screen", function()
+    local kickgui = Instance.new("ScreenGui")
+    kickgui.Parent = game.CoreGui
+
+    local frame = Instance.new("Frame")
+    frame.Parent = kickgui
+    frame.Size = UDim2.new(1,0,1,0)
+    frame.BackgroundColor3 = Color3.fromRGB(20,20,20)
+
+    local text = Instance.new("TextLabel")
+    text.Parent = frame
+    text.Size = UDim2.new(1,0,0,100)
+    text.Position = UDim2.new(0,0,0.5,-50)
+    text.BackgroundTransparency = 1
+    text.Text = "You were kicked from this experience"
+    text.TextColor3 = Color3.new(1,1,1)
+    text.Font = Enum.Font.GothamBold
+    text.TextScaled = true
+end)
+
+Button("Fake Player Names", function()
+    for _,p in pairs(Players:GetPlayers()) do
+        if p.Character and p.Character:FindFirstChild("Head") then
+            local old = p.Character.Head:FindFirstChild("FakeName")
+            if old then old:Destroy() end
+
+            local bill = Instance.new("BillboardGui")
+            bill.Name = "FakeName"
+            bill.Parent = p.Character.Head
+            bill.Size = UDim2.new(0,200,0,50)
+            bill.StudsOffset = Vector3.new(0,2.5,0)
+            bill.AlwaysOnTop = true
+
+            local txt = Instance.new("TextLabel")
+            txt.Parent = bill
+            txt.Size = UDim2.new(1,0,1,0)
+            txt.BackgroundTransparency = 1
+            txt.Text = "VOID_USER_"..math.random(100,999)
+            txt.TextColor3 = Color3.fromRGB(170,190,255)
+            txt.Font = Enum.Font.GothamBlack
+            txt.TextScaled = true
+        end
+    end
+end)
+
+Button("Remove Fake Names", function()
+    for _,p in pairs(Players:GetPlayers()) do
+        if p.Character and p.Character:FindFirstChild("Head") then
+            local fake = p.Character.Head:FindFirstChild("FakeName")
+            if fake then
+                fake:Destroy()
+            end
+        end
+    end
+end)
+
+Button("Reset Character", function()
+    if LP.Character then
+        LP.Character:BreakJoints()
+    end
+end)
+
+Button("Rejoin", function()
+    TeleportService:Teleport(game.PlaceId, LP)
+end)
+
+-- PREMIUM MINIMIZE
+local mini = Instance.new("TextButton")
+mini.Parent = gui
+mini.Size = UDim2.new(0,58,0,58)
+mini.Position = UDim2.new(0,18,0.5,0)
+mini.BackgroundColor3 = Color3.fromRGB(32,32,44)
+mini.Text = "◈"
+mini.Font = Enum.Font.GothamBlack
+mini.TextScaled = true
+mini.TextColor3 = Color3.fromRGB(180,190,255)
+mini.Visible = false
+mini.Active = true
+mini.Draggable = true
+mini.BorderSizePixel = 0
+
+Instance.new("UICorner", mini).CornerRadius = UDim.new(1,0)
+
+local ministroke = Instance.new("UIStroke")
+ministroke.Parent = mini
+ministroke.Color = Color3.fromRGB(120,130,255)
+
+Button("Minimize", function()
+    main.Visible = false
+    mini.Visible = true
+end)
+
+mini.MouseButton1Click:Connect(function()
+    main.Visible = true
+    mini.Visible = false
+end)
+
+Button("Rainbow Character", function()
+    if LP.Character then
+        task.spawn(function()
+            while task.wait(0.2) do
+                for _,v in pairs(LP.Character:GetDescendants()) do
+                    if v:IsA("BasePart") then
+                        v.Color = Color3.fromHSV(tick()%5/5,1,1)
+                    end
+                end
+            end
+        end)
+    end
+end)
+
+Button("Invisible Character", function()
+    if LP.Character then
+        for _,v in pairs(LP.Character:GetDescendants()) do
+            if v:IsA("BasePart") then
+                v.Transparency = 0.6
+            end
+        end
+    end
+end)
+
+Button("Reset Visibility", function()
+    if LP.Character then
+        for _,v in pairs(LP.Character:GetDescendants()) do
+            if v:IsA("BasePart") and v.Name ~= "HumanoidRootPart" then
+                v.Transparency = 0
+            end
+        end
+    end
+end)
+
+Button("FPS Boost", function()
+    Lighting.GlobalShadows = false
+    Lighting.FogEnd = 9e9
+    settings().Rendering.QualityLevel = Enum.QualityLevel.Level01
+
+    for _,v in pairs(workspace:GetDescendants()) do
+        if v:IsA("BasePart") then
+            v.Material = Enum.Material.Plastic
+            v.Reflectance = 0
+        end
+    end
+end)
+
+Button("Chat Troll", function()
+    game.StarterGui:SetCore("ChatMakeSystemMessage", {
+        Text = "[SYSTEM]: VOIDWARE CLIENT CONNECTED";
+        Color = Color3.fromRGB(170,140,255);
+        Font = Enum.Font.GothamBold;
+    })
+end)
+
+Button("Float Up", function()
+    local root = Root()
+    if root then
+        root.Velocity = Vector3.new(0,120,0)
+    end
+end)
+
+Button("TP Random", function()
+    local root = Root()
+    if root then
+        root.CFrame = root.CFrame + Vector3.new(math.random(-100,100),20,math.random(-100,100))
+    end
+end)
+
+Button("Remove Fog", function()
+    Lighting.FogEnd = 1000000
+end)
+
+Button("Tiny Character", function()
+    if Hum() then
+        Hum().HipHeight = -1
+    end
+end)
+
+Button("Normal Character", function()
+    if Hum() then
+        Hum().HipHeight = 0
+    end
+end)
+
+Button("Close UI", function()
+    gui:Destroy()
+end)
+
+print("RAYFIELD X HUB LOADED")
